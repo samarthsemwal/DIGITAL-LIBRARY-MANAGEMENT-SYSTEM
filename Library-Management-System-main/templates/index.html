@@ -7,20 +7,23 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
 <body>
+
   <header>
     <div class="navbar">
       <div class="logo">KnowledgeKart</div>
-        <nav class="navbar">
-          <div class="navbar">
-            {% if session.get('user_id') %}
-              <span>Welcome, {{ session.get('username') }}</span>
-              <a href="{{ url_for('logout') }}"><button>Logout</button></a>
-            {% else %}
-              <a href="{{ url_for('login') }}"><button>Login</button></a>
-            {% endif %}
-          </div>
-        </nav>
 
+      <nav>
+        {% if session.get('user_id') %}
+          <span>Welcome, {{ session.get('username') }}</span>
+          <a href="{{ url_for('logout') }}">
+            <button type="button">Logout</button>
+          </a>
+        {% else %}
+          <a href="{{ url_for('login') }}">
+            <button type="button">Login</button>
+          </a>
+        {% endif %}
+      </nav>
     </div>
   </header>
 
@@ -30,6 +33,7 @@
         type="text"
         id="searchInput"
         placeholder="Search books by title, author or category..."
+        aria-label="Search books"
       />
     </section>
 
@@ -46,17 +50,29 @@
     </section>
   </main>
 
-  <button id="chatbotToggle"><img src="{{ url_for('static', filename='chatbot_logo.png') }}" alt="Logo" width="50" height="50" style="vertical-align:middle;">
-</button>
+  <button id="chatbotToggle" aria-label="Open chatbot">
+    <img 
+      src="{{ url_for('static', filename='chatbot_logo.png') }}" 
+      alt="Chatbot Logo" 
+      width="50" 
+      height="50"
+    >
+  </button>
 
   <section id="chatbot" class="hidden">
     <header>KnowledgeKart Assistant</header>
-    <div id="chatMessages"></div>
-    <div id="chatInputContainer">
-    <input type="text" id="chatInput" placeholder="Ask me anything..." />
-    <button id="sendChatBtn">Send</button>
-    </div>
 
+    <div id="chatMessages"></div>
+
+    <div id="chatInputContainer">
+      <input 
+        type="text" 
+        id="chatInput" 
+        placeholder="Ask me anything..." 
+        aria-label="Chat input"
+      />
+      <button id="sendChatBtn" type="button">Send</button>
+    </div>
   </section>
 
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
